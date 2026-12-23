@@ -20,92 +20,43 @@ Aplikasi ini dirancang dengan arsitektur **Asynchronous Job Queue** untuk menang
 
 ### Prerequisites
 
-* Python 3.11+
+* Docker Desktop dengan Docker Compose
 * Node.js 18+
-* Redis Server (untuk Celery Broker)
-* PostgreSQL / Account NeonDB
+* Database PostgreSQL / account NeonDB
 
----
+### 1. Backend development stack
 
-### 1. Backend Setup (FastAPI)
+Salin `backend/.env.example` menjadi `backend/.env.local`, lalu isi setidaknya
+`DATABASE_URL` dan `SECRET_KEY`. Konfigurasi development MinIO sudah tersedia
+di file contoh tersebut. Jalankan dari root repository:
 
 ```bash
-# Clone repository
-git clone https://github.com/AmirulJusticia0507/comic-to-video-ai.git
-cd comic-to-video-ai/backend
-
-# Buat virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Salin environment variables
-cp .env.example .env
-
-# Jalankan Database Migration
-alembic upgrade head
-
-# Jalankan Server Development FastAPI (dari folder backend/)
-uvicorn main:app --reload --port 8000
+task dev
 ```
 
-Jalankan juga Celery Worker di terminal terpisah:
+Perintah ini membangun image backend lalu menjalankan FastAPI dengan reload,
+Celery worker, Celery Beat, Redis, dan MinIO. API tersedia di
+`http://localhost:8000`, dokumentasi di `http://localhost:8000/docs`, MinIO API
+di `http://localhost:9100`, dan MinIO Console di `http://localhost:9101`.
+Bucket `comic-videos` dibuat otomatis. Database tetap memakai PostgreSQL/NeonDB
+yang ditentukan di `backend/.env.local`.
+
+Untuk menghentikan stack gunakan `task dev:stop` atau `Ctrl+C` pada terminal
+yang menjalankan task. Jika Task belum terpasang, padanan Compose-nya adalah
+`docker compose up --build`.
+
+### 2. Frontend
+
+Di terminal kedua:
 
 ```bash
-celery -A app.core.celery_app worker --loglevel=info
-```
-
-Di Windows wajib tambah `--pool=solo` (pool `prefork` crash dengan
-`ValueError` di `fast_trace_task` pada Celery 5.6):
-
-```bash
-celery -A app.core.celery_app worker --loglevel=info --pool=solo
-```
-
-Jalankan juga Celery Beat bila ingin requeue/reaper otomatis tiap 5 menit:
-
-```bash
-celery -A app.core.celery_app.celery_app beat --loglevel=info
-```
-
----
-
-### 2. Frontend Setup (Vue.js 3)
-
-```bash
-cd ../frontend
-
-# Install dependencies
+cd frontend
 npm install
-
-# Salin environment variables
-cp .env.example .env
-
-# Jalankan Development Server
 npm run dev
 ```
 
-Aplikasi akan berjalan di `http://localhost:5173`.
-
-### 3. MinIO lokal
-
-Jalankan Docker Desktop, lalu dari root repository:
-
-```bash
-docker compose up -d minio minio-init
-```
-
-MinIO API tersedia di `http://localhost:9100` dan console di `http://localhost:9101`. Login development menggunakan `minioadmin` / `minioadmin`. Service `minio-init` otomatis membuat bucket `comic-videos`.
-
-Gunakan konfigurasi MinIO yang tersedia di `backend/.env.example`, lalu restart backend dan Celery worker setelah mengganti konfigurasi storage.
-
-Redis 7 untuk Celery tersedia pada `localhost:6380` dan dapat dijalankan bersama MinIO:
-
-```bash
-docker compose up -d redis minio minio-init
-```
+Aplikasi tersedia di `http://localhost:5173`. Proxy Vite meneruskan API dan
+WebSocket ke backend di port 8000.
 
 ---
 

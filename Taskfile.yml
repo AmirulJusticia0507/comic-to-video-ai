@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  dev:
+    desc: Run the backend API, worker, beat, Redis, and MinIO with Docker Compose
+    cmds:
+      - docker compose up --build
+
+  dev:stop:
+    desc: Stop the backend development stack
+    cmds:
+      - docker compose down
