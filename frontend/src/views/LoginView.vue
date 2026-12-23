@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
@@ -25,29 +25,21 @@ async function submit() {
 </script>
 
 <template>
-  <main class="app-shell grid place-items-center overflow-hidden">
-    <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-slate-950/70 shadow-2xl shadow-violet-950/30 backdrop-blur-xl lg:grid-cols-[1.1fr_.9fr]">
-      <section class="relative hidden min-h-[620px] overflow-hidden border-r border-white/10 p-12 lg:flex lg:flex-col lg:justify-between">
-        <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-violet-600/30 blur-3xl"></div>
-        <div class="relative">
-          <div class="mb-12 flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 font-black text-slate-950">C</div><span class="font-semibold tracking-tight">Comic Motion Studio</span></div>
-          <p class="eyebrow">AI animation workspace</p>
-          <h1 class="mt-5 max-w-md text-5xl font-black leading-[1.05] tracking-[-0.04em]">Turn still panels into cinematic motion.</h1>
-          <p class="mt-6 max-w-md text-base leading-7 text-slate-400">Upload your artwork, direct the movement, and let the render pipeline handle the rest.</p>
-        </div>
-        <div class="relative grid grid-cols-3 gap-3 text-sm">
-          <div v-for="(item, index) in ['Upload', 'Direct', 'Render']" :key="item" class="rounded-2xl border border-white/10 bg-white/[0.04] p-4"><strong class="block text-xl text-white">0{{ index + 1 }}</strong><span class="text-slate-500">{{ item }}</span></div>
-        </div>
+  <main class="app-shell grid place-items-center">
+    <div class="grid w-full max-w-5xl overflow-hidden border-2 border-[#171717] bg-[#fffdf7] shadow-[6px_6px_0_#171717] lg:grid-cols-[1.1fr_.9fr]">
+      <section class="relative hidden min-h-[600px] overflow-hidden border-r-2 border-[#171717] bg-[#f6c84a] p-10 lg:flex lg:flex-col lg:justify-between">
+        <div class="halftone absolute inset-0 opacity-70"></div>
+        <div class="relative"><router-link to="/" class="comic-heading text-lg font-bold">MOTION COMICS<span class="text-[#f04435]">.</span></router-link><p class="eyebrow mt-16 text-[#171717]">PANEL TO MOTION / STUDIO</p><h1 class="comic-heading mt-4 max-w-md text-5xl font-bold leading-[.98] tracking-[-.05em]">A still frame is only the beginning.</h1><p class="mt-5 max-w-sm text-sm leading-6 text-[#494237]">Bawa karya komikmu ke layar bergerak. Susun adegan, arahkan kamera, hidupkan ceritanya.</p></div>
+        <div class="relative grid grid-cols-3 gap-2 comic-label text-[9px] font-medium uppercase tracking-widest"><div v-for="(item, index) in ['Pilih panel', 'Atur gerak', 'Tonton']" :key="item" class="border-2 border-[#171717] bg-[#fffdf7] p-3"><strong class="mb-2 block text-lg">0{{ index + 1 }}</strong>{{ item }}</div></div>
       </section>
-      <form @submit.prevent="submit" class="flex min-h-[620px] flex-col justify-center p-7 sm:p-12">
-        <p class="eyebrow">Welcome back</p>
-        <h2 class="mt-3 text-3xl font-bold tracking-tight">Sign in to your studio</h2>
-        <p class="mt-2 text-sm text-slate-400">Continue building your next animated scene.</p>
-        <div class="mt-8"><label class="mb-2 block text-sm font-medium text-slate-300">Email address</label><input v-model="email" type="email" required autocomplete="email" class="field" placeholder="you@example.com" /></div>
-        <div class="mt-5"><label class="mb-2 block text-sm font-medium text-slate-300">Password</label><input v-model="password" type="password" required autocomplete="current-password" class="field" placeholder="Enter your password" /></div>
-        <p v-if="error" class="mt-4 rounded-xl border border-rose-400/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">{{ error }}</p>
-        <button type="submit" :disabled="loading" class="btn-primary mt-6 w-full">{{ loading ? 'Logging in...' : 'Login' }}</button>
-        <p class="mt-6 text-center text-sm text-slate-500">New to the studio? <router-link to="/register" class="font-semibold text-violet-300 hover:text-violet-200">Create an account</router-link></p>
+      <form @submit.prevent="submit" class="flex min-h-[600px] flex-col justify-center p-7 sm:p-12">
+        <router-link to="/" class="comic-heading mb-12 text-sm font-bold lg:hidden">MOTION COMICS<span class="text-[#f04435]">.</span></router-link>
+        <p class="eyebrow">SELAMAT DATANG KEMBALI</p><h2 class="comic-heading mt-3 text-3xl font-bold tracking-tight">Masuk ke studio.</h2><p class="mt-2 text-sm text-[#777168]">Lanjutkan storyboard yang sedang kamu kerjakan.</p>
+        <div class="mt-8"><label class="mb-2 block text-sm font-semibold">Alamat email</label><input v-model="email" type="email" required autocomplete="email" class="field" placeholder="nama@email.com" /></div>
+        <div class="mt-5"><label class="mb-2 block text-sm font-semibold">Kata sandi</label><input v-model="password" type="password" required autocomplete="current-password" class="field" placeholder="Masukkan kata sandi" /></div>
+        <p v-if="error" class="mt-4 border-2 border-[#f04435] bg-[#f04435]/5 px-4 py-3 text-sm text-[#b52c22]">{{ error }}</p>
+        <button type="submit" :disabled="loading" class="btn-primary mt-6 w-full">{{ loading ? 'Sedang masuk...' : 'Masuk ke studio →' }}</button>
+        <p class="mt-6 text-center text-sm text-[#777168]">Belum punya akun? <router-link to="/register" class="font-bold text-[#f04435] hover:underline">Buat akun</router-link></p>
       </form>
     </div>
   </main>

@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { onBeforeUnmount, ref } from 'vue'
 import JSZip from 'jszip'
 import { api } from '../api/client'
@@ -218,11 +218,11 @@ async function importArchive() {
 
 <template>
   <div class="surface p-5">
-    <h3 class="mb-3 text-sm font-semibold text-white">Upload panel</h3>
+    <p class="eyebrow">MEJA IMPOR</p><h3 class="comic-heading mb-4 mt-1 text-xl font-bold">Tambahkan panel</h3>
 
     <div
       class="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors"
-      :class="dragOver ? 'border-violet-400 bg-violet-500/10' : 'border-white/15 bg-white/[0.03] hover:border-white/30'"
+      :class="dragOver ? 'border-[#f04435] bg-[#f04435]/5' : 'border-[#171717]/30 bg-[#f2efe7] hover:border-[#171717]'"
       @dragover.prevent="dragOver = true"
       @dragleave="dragOver = false"
       @drop.prevent="onDrop"
@@ -236,22 +236,22 @@ async function importArchive() {
         class="hidden"
         @change="onFileChange"
       />
-      <p v-if="!files.length" class="text-sm text-gray-500">
+      <p v-if="!files.length" class="text-sm text-[#55514a]">
         Drag &amp; drop gambar komik di sini, atau klik untuk pilih (bisa banyak sekaligus)
       </p>
       <div v-else class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-        <article v-for="(item, index) in files" :key="`${item.name}-${item.size}`" class="overflow-hidden rounded-xl border border-white/10 bg-slate-950/70 text-left">
+        <article v-for="(item, index) in files" :key="`${item.name}-${item.size}`" class="overflow-hidden rounded-none border-2 border-[#171717] bg-white text-left">
           <img :src="filePreviews.get(item)" :alt="item.name" class="aspect-square w-full object-cover" />
           <div class="flex items-center gap-2 px-2 py-2">
-            <span class="min-w-0 flex-1 truncate text-xs font-medium text-slate-300" :title="item.name">{{ item.name }}</span>
-            <button type="button" class="shrink-0 text-xs text-rose-400 hover:text-rose-300" aria-label="Hapus gambar" @click.stop="removeFile(index)">&times;</button>
+            <span class="min-w-0 flex-1 truncate text-xs font-medium text-[#55514a]" :title="item.name">{{ item.name }}</span>
+            <button type="button" class="shrink-0 text-xs text-[#f04435] hover:text-[#b52c22]" aria-label="Hapus gambar" @click.stop="removeFile(index)">&times;</button>
           </div>
         </article>
       </div>
-      <p class="mt-1 text-xs text-gray-400">PNG, JPEG, or WebP — maks 20 MB per gambar, 100 file sekaligus</p>
+      <p class="mt-1 text-xs text-[#777168]">PNG, JPEG, or WebP â€” maks 20 MB per gambar, 100 file sekaligus</p>
     </div>
 
-    <label class="mt-3 block text-sm font-semibold text-white" for="motion-prompt">Motion prompt</label>
+    <label class="mt-3 block text-sm font-semibold text-[#171717]" for="motion-prompt">Catatan gerak</label>
     <textarea
       id="motion-prompt"
       v-model="motionPrompt"
@@ -259,9 +259,9 @@ async function importArchive() {
       placeholder="Sekali isi saja, berlaku untuk semua gambar (optional)"
       class="field mt-1 resize-none"
     ></textarea>
-    <p class="mt-1 text-xs text-slate-500">Satu prompt dipakai untuk semua gambar, baik upload file maupun import arsip.</p>
+    <p class="mt-1 text-xs text-[#777168]">Satu prompt dipakai untuk semua gambar, baik upload file maupun import arsip.</p>
 
-    <p v-if="error" class="mt-2 text-sm text-red-500">{{ error }}</p>
+    <p v-if="error" class="mt-2 text-sm text-[#b52c22]">{{ error }}</p>
 
     <button
       class="btn-primary mt-3 w-full"
@@ -271,23 +271,24 @@ async function importArchive() {
       {{ uploading ? uploadProgress || 'Uploading...' : files.length > 1 ? `Upload ${files.length} Panels` : 'Upload Panel' }}
     </button>
 
-    <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-slate-600"><span class="h-px flex-1 bg-white/10"></span>atau<span class="h-px flex-1 bg-white/10"></span></div>
+    <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-slate-600"><span class="h-px flex-1 bg-[#f2efe7]"></span>atau<span class="h-px flex-1 bg-[#f2efe7]"></span></div>
 
-    <label class="block text-sm font-semibold text-white">Import banyak panel</label>
-    <p class="mt-1 text-xs leading-5 text-slate-500">ZIP atau RAR, maks 200 MB. Maks 100 gambar, 20 MB per gambar, total 500 MB. Panel diurutkan berdasarkan nama file.</p>
-    <input ref="archiveInput" type="file" accept=".zip,.rar,application/zip,application/vnd.rar" class="mt-3 block w-full text-sm text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-slate-200" @change="onArchiveChange" />
-    <p v-if="previewLoading" class="mt-2 text-xs text-slate-400">Membaca isi arsip...</p>
+    <label class="block text-sm font-semibold text-[#171717]">Impor satu edisi</label>
+    <p class="mt-1 text-xs leading-5 text-[#777168]">ZIP atau RAR, maks 200 MB. Maks 100 gambar, 20 MB per gambar, total 500 MB. Panel diurutkan berdasarkan nama file.</p>
+    <input ref="archiveInput" type="file" accept=".zip,.rar,application/zip,application/vnd.rar" class="mt-3 block w-full text-sm text-[#777168] file:mr-3 file:border-2 file:border-[#171717] file:bg-[#f6c84a] file:px-3 file:py-2 file:font-semibold" @change="onArchiveChange" />
+    <p v-if="previewLoading" class="mt-2 text-xs text-[#777168]">Membaca isi arsip...</p>
     <div v-if="archivePreviews.length" class="mt-3">
-      <p class="text-xs font-medium text-slate-300">Preview isi ZIP ({{ archivePreviews.length }} gambar):</p>
-      <div class="mt-2 grid max-h-64 grid-cols-4 gap-2 overflow-y-auto rounded-lg border border-white/10 bg-black/20 p-2">
+      <p class="text-xs font-medium text-[#55514a]">Preview isi ZIP ({{ archivePreviews.length }} gambar):</p>
+      <div class="mt-2 grid max-h-64 grid-cols-4 gap-2 overflow-y-auto border-2 border-[#171717]/20 bg-[#f2efe7] p-2">
         <figure v-for="item in archivePreviews" :key="item.url" class="overflow-hidden rounded-md bg-white/5">
           <img :src="item.url" :alt="item.name" loading="lazy" class="h-16 w-full object-cover" />
-          <figcaption class="truncate px-1 py-0.5 text-[10px] text-slate-400" :title="item.name">{{ item.name }}</figcaption>
+          <figcaption class="truncate px-1 py-0.5 text-[10px] text-[#777168]" :title="item.name">{{ item.name }}</figcaption>
         </figure>
       </div>
     </div>
-    <p v-else-if="archive && archive.name.toLowerCase().endsWith('.rar')" class="mt-2 text-xs text-slate-500">Preview tidak tersedia untuk RAR — gambar akan tampil setelah import.</p>
-    <p v-if="success" class="mt-2 text-sm text-green-500">{{ success }}</p>
-    <button class="btn-secondary mt-3 w-full" :disabled="!archive || importing" @click="importArchive">{{ importing ? 'Importing...' : 'Import archive' }}</button>
+    <p v-else-if="archive && archive.name.toLowerCase().endsWith('.rar')" class="mt-2 text-xs text-[#777168]">Preview tidak tersedia untuk RAR â€” gambar akan tampil setelah import.</p>
+    <p v-if="success" class="mt-2 text-sm text-[#4e8061]">{{ success }}</p>
+    <button class="btn-secondary mt-3 w-full" :disabled="!archive || importing" @click="importArchive">{{ importing ? 'Mengimpor...' : 'Impor arsip' }}</button>
   </div>
 </template>
+

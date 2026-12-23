@@ -9,9 +9,9 @@ const props = defineProps({
 const clamped = computed(() => Math.min(100, Math.max(0, props.progress)))
 
 const barColor = computed(() => {
-  if (props.status === 'FAILED') return 'bg-red-500'
-  if (props.status === 'COMPLETED') return 'bg-green-500'
-  return 'bg-indigo-500'
+  if (props.status === 'FAILED') return 'bg-[#f04435]'
+  if (props.status === 'COMPLETED') return 'bg-[#4e8061]'
+  return 'bg-[#f6c84a]'
 })
 
 const label = computed(() => {
@@ -25,10 +25,10 @@ const label = computed(() => {
 <template>
   <div class="w-full">
     <div class="mb-1 flex items-center justify-between text-xs">
-      <span class="font-medium uppercase tracking-wide text-gray-500">{{ status }}</span>
-      <span class="text-gray-500">{{ label }}</span>
+      <span class="comic-label text-[9px] font-medium uppercase tracking-widest text-[#777168]">{{ status }}</span>
+      <span class="comic-label text-[9px] text-[#777168]">{{ label }}</span>
     </div>
-    <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+    <div class="h-2 w-full overflow-hidden border border-[#171717] bg-[#e3ded2]">
       <div
         class="h-full rounded-full transition-all duration-300"
         :class="barColor"

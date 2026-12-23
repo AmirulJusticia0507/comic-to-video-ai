@@ -11,6 +11,6 @@ defineProps({
     :poster="poster || undefined"
     controls
     playsinline
-    class="w-full rounded-2xl border border-white/10 bg-black shadow-2xl"
+    class="w-full border-2 border-[#171717] bg-black shadow-[3px_3px_0_#171717]"
   ></video>
 </template>

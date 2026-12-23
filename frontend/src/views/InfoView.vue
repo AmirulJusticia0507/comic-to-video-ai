@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -56,19 +56,20 @@ const page = computed(() => pages[route.name] || pages.about)
 <template>
   <main class="app-shell">
     <div class="mx-auto max-w-3xl py-8 sm:py-16">
-      <router-link to="/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Kembali ke aplikasi</router-link>
+      <router-link to="/" class="text-sm font-semibold comic-label text-[10px] uppercase tracking-widest text-[#f04435] hover:underline">â† Kembali ke aplikasi</router-link>
       <header class="mt-10">
         <p class="eyebrow">{{ page.eyebrow }}</p>
         <h1 class="mt-4 text-4xl font-black tracking-[-0.035em] sm:text-5xl">{{ page.title }}</h1>
-        <p class="mt-5 text-lg leading-8 text-slate-400">{{ page.intro }}</p>
+        <p class="mt-5 text-lg leading-8 text-[#777168]">{{ page.intro }}</p>
       </header>
       <div class="mt-10 space-y-4">
         <section v-for="section in page.sections" :key="section[0]" class="surface p-6 sm:p-7">
-          <h2 class="text-lg font-semibold text-white">{{ section[0] }}</h2>
-          <p class="mt-3 leading-7 text-slate-400">{{ section[1] }}</p>
+          <h2 class="text-lg font-semibold text-[#171717]">{{ section[0] }}</h2>
+          <p class="mt-3 leading-7 text-[#777168]">{{ section[1] }}</p>
         </section>
       </div>
-      <p class="mt-8 text-xs text-slate-600">Terakhir diperbarui: 14 Oktober 2026</p>
+      <p class="mt-8 text-xs text-[#777168]">Terakhir diperbarui: 14 Oktober 2026</p>
     </div>
   </main>
 </template>
+

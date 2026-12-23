@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../api/client'
@@ -112,7 +112,7 @@ async function applyPromptToAll() {
     promptNotice.value =
       failed === 0
         ? `Prompt diterapkan ke ${ok} panel`
-        : `Berhasil ${ok} panel, gagal ${failed} panel — coba lagi untuk yang gagal`
+        : `Berhasil ${ok} panel, gagal ${failed} panel â€” coba lagi untuk yang gagal`
   } catch (err) {
     promptNotice.value = err.message
   } finally {
@@ -146,53 +146,55 @@ onMounted(load)
 
 <template>
   <main class="app-shell">
-    <div v-if="loading" class="text-gray-500">Loading...</div>
+    <div v-if="loading" class="comic-label text-xs uppercase tracking-widest text-[#777168]">Membuka storyboard...</div>
 
     <div v-else-if="error" class="text-red-500">{{ error }}</div>
 
     <div v-else-if="project" class="mx-auto max-w-5xl">
-      <div class="mb-6 flex items-center justify-between">
+      <div class="mb-7 flex flex-col gap-4 border-b-2 border-[#171717] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <router-link to="/" class="text-sm font-medium text-cyan-300 hover:text-cyan-200">&larr; Projects</router-link>
-          <h1 class="mt-2 text-3xl font-black tracking-tight">{{ project.title }}</h1>
+          <router-link to="/" class="comic-label text-[10px] font-medium uppercase tracking-widest text-[#f04435]">â† Kembali ke rak cerita</router-link>
+          <p class="eyebrow mt-4">STORYBOARD / ISSUE {{ String(panels.length || 1).padStart(3, '0') }}</p>
+          <h1 class="comic-heading mt-1 text-4xl font-bold tracking-[-.04em]">{{ project.title }}</h1>
+          <p class="mt-1 text-sm text-[#777168]">Atur urutan panel dan arahkan gerak untuk setiap adegan.</p>
         </div>
         <button
           class="btn-primary"
           :disabled="rendering || selected.size === 0"
           @click="renderSelected"
         >
-          {{ rendering ? 'Rendering...' : `Render ${selected.size} panel(s)` }}
+          {{ rendering ? 'Merender...' : `â–¶ Render ${selected.size} panel` }}
         </button>
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-3">
-        <div class="lg:col-span-1">
+      <div class="grid gap-6 lg:grid-cols-[.85fr_1.5fr]">
+        <aside class="lg:order-2">
           <UploadForm
             :project-id="projectId"
             :next-order="panels.length"
             @uploaded="onUploaded"
           />
-        </div>
+        </aside>
 
-        <div class="lg:col-span-2">
-          <div class="mb-3 flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-gray-900">Panels</h2>
+        <section class="lg:order-1">
+          <div class="mb-3 flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div><p class="eyebrow">SEQUENCE</p><h2 class="comic-heading text-xl font-bold">Urutan panel <span class="text-[#777168]">({{ panels.length }})</span></h2></div>
             <button
               v-if="panels.length"
-              class="text-xs text-blue-600 hover:underline"
+              class="comic-label text-[10px] font-medium uppercase tracking-wider text-[#f04435] hover:underline"
               @click="toggleAll"
             >
               {{ allSelected ? 'Deselect all' : 'Select all' }}
             </button>
           </div>
 
-          <p v-if="panels.length === 0" class="text-gray-500">
-            No panels yet. Upload your first comic panel.
+            <p v-if="panels.length === 0" class="surface p-5 text-sm text-[#777168]">
+            Belum ada panel. Tambahkan gambar komik melalui meja impor di sebelah.
           </p>
 
           <div v-if="panels.length" class="surface mb-4 p-4">
-            <label class="block text-sm font-semibold text-white" for="bulk-prompt">Motion prompt massal</label>
-            <p class="mt-1 text-xs text-slate-500">Ketik sekali, lalu terapkan ke semua {{ panels.length }} panel sekaligus.</p>
+            <label class="comic-heading block text-sm font-bold" for="bulk-prompt">Arah gerak untuk semua panel</label>
+            <p class="mt-1 text-xs text-[#777168]">Tulis arahan kamera dan suasana, lalu terapkan ke {{ panels.length }} panel.</p>
             <div class="mt-2 flex gap-2">
               <input
                 id="bulk-prompt"
@@ -202,52 +204,52 @@ onMounted(load)
                 class="field flex-1"
               />
               <button
-                class="btn-secondary shrink-0"
+                class="btn-secondary shrink-0 text-xs"
                 :disabled="!bulkPrompt || applyingPrompt"
                 @click="applyPromptToAll"
               >
-                {{ applyingPrompt ? 'Menerapkan...' : `Terapkan ke ${panels.length} panel` }}
+                {{ applyingPrompt ? 'Menerapkan...' : 'Terapkan' }}
               </button>
             </div>
             <p v-if="promptNotice" class="mt-2 text-xs text-green-500">{{ promptNotice }}</p>
           </div>
 
-          <div class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
             <div
               v-for="panel in panels"
               :key="panel.id"
-              class="surface p-4"
+              class="surface overflow-hidden p-0"
             >
-              <div class="flex items-start gap-3">
-                <input
+              <div class="relative">
+              <div class="absolute left-3 top-3 z-10 flex items-center gap-2 border-2 border-[#171717] bg-[#fffdf7] px-2 py-1 comic-label text-[10px] font-bold"><input
                   type="checkbox"
-                  class="mt-1 h-4 w-4 accent-blue-600"
+                  class="h-3.5 w-3.5 accent-[#f04435]"
                   :checked="selected.has(panel.id)"
                   @change="toggle(panel.id)"
-                />
+                />{{ String(panel.panel_order + 1).padStart(2, '0') }}</div>
                 <img
                   :src="imageSrc(panel)"
-                  :alt="`Panel ${panel.panel_order}`"
+                  :alt="`Panel ${panel.panel_order + 1}`"
                   loading="lazy"
-                  class="h-24 w-auto rounded border border-gray-200 object-contain"
+                  class="panel-frame aspect-[4/3] w-full border-x-0 border-t-0 object-cover shadow-none"
                 />
-                <div class="min-w-0 flex-1">
-                  <p class="text-xs text-gray-500">Panel #{{ panel.panel_order }}</p>
-                  <p v-if="panel.motion_prompt" class="mt-1 truncate text-xs text-gray-600">
-                    {{ panel.motion_prompt }}
-                  </p>
-                  <div v-if="latestJobByPanel.has(panel.id)" class="mt-3">
+                <div class="p-4">
+                  <p class="comic-label text-[9px] uppercase tracking-widest text-[#f04435]">FRAME {{ String(panel.panel_order + 1).padStart(3, '0') }}</p>
+                  <p v-if="panel.motion_prompt" class="mt-2 line-clamp-2 text-xs leading-5 text-[#777168]">{{ panel.motion_prompt }}</p>
+                  <p v-else class="mt-2 text-xs italic text-[#aaa49a]">Belum ada arahan gerak</p>
+                  <div v-if="latestJobByPanel.has(panel.id)" class="mt-4 border-t border-[#171717]/15 pt-3">
                     <JobTracker
                       :job-id="latestJobByPanel.get(panel.id).id"
                       :panel-image-url="imageSrc(panel)"
                     />
                   </div>
                 </div>
-              </div>
+                </div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   </main>
 </template>
+
